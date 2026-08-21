@@ -1,0 +1,52 @@
+{
+  "name": "ajaia",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "db:push": "dotenv -e .env.local -- drizzle-kit push",
+    "db:seed": "dotenv -e .env.local -- tsx scripts/seed.ts",
+    "db:studio": "dotenv -e .env.local -- drizzle-kit studio",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "db:local": "docker start ajaia-pg || docker run -d --name ajaia-pg -e POSTGRES_PASSWORD=ajaia -e POSTGRES_USER=ajaia -e POSTGRES_DB=ajaia -p 55432:5432 postgres:16"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.1.0",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tiptap/core": "^3.30.2",
+    "@tiptap/extensions": "^3.30.2",
+    "@tiptap/html": "^3.30.2",
+    "@tiptap/pm": "^3.30.2",
+    "@tiptap/react": "^3.30.2",
+    "@tiptap/starter-kit": "^3.30.2",
+    "drizzle-orm": "^0.45.2",
+    "happy-dom": "^20.11.6",
+    "mammoth": "^1.12.1",
+    "marked": "^18.0.10",
+    "next": "16.3.1",
+    "pg": "^8.23.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "sonner": "^2.0.8",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv-cli": "^11.0.0",
+    "drizzle-kit": "^0.31.10",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.1",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.12",
+    "typescript": "^5",
+    "vitest": "^4.1.11"
+  }
+}

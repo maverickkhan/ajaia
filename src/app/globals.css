@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/*
+ * Deliberately a single light theme. A half-finished dark mode reads worse
+ * than none, and the timebox is better spent on the editor.
+ */
+:root {
+  --background: #ffffff;
+  --surface: #f7f7f8;
+  --foreground: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --accent: #2563eb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * Tailwind's preflight zeroes heading sizes and list markers, which would make
+ * the editor's headings and lists render as plain paragraphs — i.e. the
+ * formatting would look broken while being stored perfectly. The typography
+ * plugin restores them; these rules cover what `prose` does not.
+ */
+.ProseMirror {
+  outline: none;
+  min-height: 60vh;
+}
+
+.ProseMirror :first-child {
+  margin-top: 0;
+}
+
+/* Placeholder for an empty document, so a new doc isn't a blank rectangle. */
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--muted);
+}
